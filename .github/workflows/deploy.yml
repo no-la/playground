@@ -67,6 +67,7 @@ jobs:
           cp index.html _site/
           cp -r 2026-04-12-puyopuyo _site/
           cp -r 2026-08-13-tetris _site/
+          cp -r 2026-12-31-liquid-navier-stokes _site/
           cp -r 2026-12-31-liquid-splatoon-ink _site/
           cp -r 2026-12-31-liquid-webgl-metaballs _site/
           cp -r 2026-12-31-liquid-spring-wave _site/

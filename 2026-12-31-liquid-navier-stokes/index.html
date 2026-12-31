@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Liquid 05 — WebGL2 Navier-Stokes Fluid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <canvas id="gl-canvas" aria-label="Interactive WebGL2 Navier-Stokes fluid simulation"></canvas>
+    <div id="fallback" class="fallback" hidden>WebGL2 with floating-point framebuffer support is required.</div>
+
+    <div class="ui-overlay">
+      <header class="topbar">
+        <a class="back-link" href="../">&larr; playground</a>
+        <div class="title-pill">
+          <span class="badge">05 / Navier-Stokes</span>
+          <h1>GPU Fluid Simulation</h1>
+        </div>
+      </header>
+
+      <aside class="panel" id="panel">
+        <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="true">Controls</button>
+        <div class="panel-body">
+          <div class="control-group">
+            <span class="label">Palette</span>
+            <div class="swatches" id="palettes">
+              <button type="button" class="swatch active" data-pal="rainbow" title="Neon Rainbow"></button>
+              <button type="button" class="swatch" data-pal="splat" title="Splatoon Dual"></button>
+              <button type="button" class="swatch" data-pal="kohaku" title="Kohaku Crimson"></button>
+              <button type="button" class="swatch" data-pal="ocean" title="Deep Ocean"></button>
+            </div>
+          </div>
+
+          <label class="control">
+            <span class="label">Curl (渦) <output id="out-curl">32</output></span>
+            <input type="range" id="in-curl" min="0" max="60" step="1" value="32">
+          </label>
+
+          <label class="control">
+            <span class="label">Persistence (持続) <output id="out-fade">0.988</output></span>
+            <input type="range" id="in-fade" min="0.950" max="0.998" step="0.002" value="0.988">
+          </label>
+
+          <label class="control">
+            <span class="label">Gloss (ツヤ) <output id="out-gloss">0.65</output></span>
+            <input type="range" id="in-gloss" min="0.0" max="1.5" step="0.05" value="0.65">
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="mini-btn" id="btn-splat">Splat</button>
+            <button type="button" class="mini-btn" id="btn-clear">Clear</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
