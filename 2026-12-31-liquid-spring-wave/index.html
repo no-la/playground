@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Liquid 02 — Canvas 2D Spring Wave</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <canvas id="canvas" aria-label="Interactive spring wave liquid boundary"></canvas>
+
+    <div class="ui-overlay">
+      <header class="topbar">
+        <a class="back-link" href="../">&larr; playground</a>
+        <div class="title-pill">
+          <span class="badge">02 / Canvas 2D</span>
+          <h1>Spring-Wave Boundary</h1>
+        </div>
+      </header>
+
+      <div class="side-actions">
+        <button type="button" class="side-btn top-side" id="btn-top">紅を押す</button>
+        <button type="button" class="side-btn bottom-side" id="btn-bottom">白を押す</button>
+      </div>
+
+      <aside class="panel" id="panel">
+        <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="true">Controls</button>
+        <div class="panel-body">
+          <div class="control-group">
+            <span class="label">Theme</span>
+            <div class="swatches" id="swatches">
+              <button type="button" class="swatch active" data-theme="kohaku" title="Kohaku 紅白"></button>
+              <button type="button" class="swatch" data-theme="splat" title="Splatoon Ink"></button>
+              <button type="button" class="swatch" data-theme="ocean" title="Ocean Glass"></button>
+            </div>
+          </div>
+
+          <label class="control">
+            <span class="label">Tension (ばね) <output id="out-tension">0.028</output></span>
+            <input type="range" id="in-tension" min="0.008" max="0.075" step="0.002" value="0.028">
+          </label>
+
+          <label class="control">
+            <span class="label">Damping (粘性) <output id="out-damping">0.030</output></span>
+            <input type="range" id="in-damping" min="0.006" max="0.090" step="0.002" value="0.030">
+          </label>
+
+          <label class="control">
+            <span class="label">Tilt (傾き) <output id="out-tilt">-6°</output></span>
+            <input type="range" id="in-tilt" min="-14" max="14" step="1" value="-6">
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="mini-btn" id="btn-splash">Splash</button>
+            <button type="button" class="mini-btn" id="btn-reset">Reset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
