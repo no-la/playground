@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Liquid 01 — SVG Gooey Filter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="svg-filters" aria-hidden="true">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur id="goo-blur" in="SourceGraphic" stdDeviation="14" result="blur" />
+        <feColorMatrix
+          id="goo-matrix"
+          in="blur"
+          mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 24 -9"
+          result="goo"
+        />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="stage" id="stage">
+    <div class="goo-layer" id="goo-layer" aria-label="Interactive gooey liquid area">
+      <div class="blob core-blob" id="core-blob"></div>
+      <div class="blob cursor-blob" id="cursor-blob"></div>
+    </div>
+
+    <div class="ui-overlay">
+      <header class="topbar">
+        <a class="back-link" href="../">&larr; playground</a>
+        <div class="title-pill">
+          <span class="badge">01 / SVG Gooey</span>
+          <h1>SVG Filter Metaball</h1>
+        </div>
+      </header>
+
+      <div class="goo-dock-wrap">
+        <div class="goo-dock" id="goo-dock">
+          <button type="button" class="dock-btn main-dock" id="btn-burst" title="Splash droplets">Splash</button>
+          <button type="button" class="dock-btn sub-dock" id="btn-gravity" aria-pressed="false">Gravity</button>
+          <button type="button" class="dock-btn sub-dock" id="btn-reset">Reset</button>
+        </div>
+      </div>
+
+      <aside class="panel" id="panel">
+        <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="true">Controls</button>
+        <div class="panel-body" id="panel-body">
+          <div class="control-group">
+            <span class="label">Theme</span>
+            <div class="swatches" id="swatches">
+              <button type="button" class="swatch active" data-theme="kohaku" title="Kohaku Red"></button>
+              <button type="button" class="swatch" data-theme="splat" title="Splatoon Neon"></button>
+              <button type="button" class="swatch" data-theme="cyan" title="Aqua Cyan"></button>
+              <button type="button" class="swatch" data-theme="amber" title="Liquid Gold"></button>
+            </div>
+          </div>
+
+          <label class="control">
+            <span class="label">Blur (粘性) <output id="out-blur">14</output></span>
+            <input type="range" id="in-blur" min="4" max="28" step="1" value="14">
+          </label>
+
+          <label class="control">
+            <span class="label">Contrast (輪郭) <output id="out-contrast">24</output></span>
+            <input type="range" id="in-contrast" min="10" max="42" step="1" value="24">
+          </label>
+
+          <label class="control">
+            <span class="label">Blobs <output id="out-count">14</output></span>
+            <input type="range" id="in-count" min="4" max="28" step="1" value="14">
+          </label>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
